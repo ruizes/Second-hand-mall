@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="com.xianyu.orm.Credit" table="Credit">
+        <id name="id" type="integer">
+            <column name="id" />
+            <generator class="native" />
+        </id>
+
+        <many-to-one name="user" class="com.xianyu.orm.User" unique="true">
+            <column name="userId" not-null="true" />
+        </many-to-one>
+
+        <property name="creditScore" type="integer">
+            <column name="creditScore" not-null="true" />
+        </property>
+
+        <property name="creditLevel" type="string">
+            <column name="creditLevel" length="20" />
+        </property>
+
+        <property name="transactionCount" type="integer">
+            <column name="transactionCount" not-null="true" />
+        </property>
+
+        <property name="positiveRatingCount" type="integer">
+            <column name="positiveRatingCount" not-null="true" />
+        </property>
+
+        <property name="negativeRatingCount" type="integer">
+            <column name="negativeRatingCount" not-null="true" />
+        </property>
+
+        <property name="positiveRatingRate" type="float">
+            <column name="positiveRatingRate" />
+        </property>
+
+        <property name="lastUpdateTime" type="timestamp">
+            <column name="lastUpdateTime" not-null="true" />
+        </property>
+
+        <set name="creditRecords" inverse="true" cascade="all">
+            <key>
+                <column name="creditId" not-null="true" />
+            </key>
+            <one-to-many class="com.xianyu.orm.CreditRecord" />
+        </set>
+    </class>
+</hibernate-mapping>

@@ -9,6 +9,13 @@ import java.text.SimpleDateFormat;
 import javax.swing.JOptionPane;
 import org.apache.poi.hssf.usermodel.*;
 import org.apache.poi.hssf.util.HSSFColor;
+import org.apache.poi.ss.usermodel.BorderStyle;
+import org.apache.poi.ss.usermodel.HorizontalAlignment;
+import org.apache.poi.ss.usermodel.VerticalAlignment;
+import org.apache.poi.ss.usermodel.Font;
+import org.apache.poi.ss.usermodel.ClientAnchor.AnchorType;
+import org.apache.poi.ss.usermodel.FillPatternType;
+import org.apache.poi.hssf.util.HSSFColorPredefined;
 	/**
 	 * 利用开源组件POI3.0.2动态导出EXCEL文档
 	 * 转载时请保留以下信息，注明出处！
@@ -59,46 +66,46 @@ public class ExportExcel<T> {
 	      // 设置表格默认列宽度为15个字节
 	      sheet.setDefaultColumnWidth((short) 15);
 	      // 生成一个样式
-	      HSSFCellStyle style = workbook.createCellStyle();
-	      // 设置这些样式
-	      style.setFillForegroundColor(HSSFColor.SKY_BLUE.index);
-	      style.setFillPattern(HSSFCellStyle.SOLID_FOREGROUND);
-	      style.setBorderBottom(HSSFCellStyle.BORDER_THIN);
-	      style.setBorderLeft(HSSFCellStyle.BORDER_THIN);
-	      style.setBorderRight(HSSFCellStyle.BORDER_THIN);
-	      style.setBorderTop(HSSFCellStyle.BORDER_THIN);
-	      style.setAlignment(HSSFCellStyle.ALIGN_CENTER);
-	      // 生成一个字体
-	      HSSFFont font = workbook.createFont();
-	      font.setColor(HSSFColor.VIOLET.index);
-	      font.setFontHeightInPoints((short) 12);
-	      font.setBoldweight(HSSFFont.BOLDWEIGHT_BOLD);
-	      // 把字体应用到当前的样式
-	      style.setFont(font);
-	      // 生成并设置另一个样式
-	      HSSFCellStyle style2 = workbook.createCellStyle();
-	      style2.setFillForegroundColor(HSSFColor.LIGHT_YELLOW.index);
-	      style2.setFillPattern(HSSFCellStyle.SOLID_FOREGROUND);
-	      style2.setBorderBottom(HSSFCellStyle.BORDER_THIN);
-	      style2.setBorderLeft(HSSFCellStyle.BORDER_THIN);
-	      style2.setBorderRight(HSSFCellStyle.BORDER_THIN);
-	      style2.setBorderTop(HSSFCellStyle.BORDER_THIN);
-	      style2.setAlignment(HSSFCellStyle.ALIGN_CENTER);
-	      style2.setVerticalAlignment(HSSFCellStyle.VERTICAL_CENTER);
-	      // 生成另一个字体
-	      HSSFFont font2 = workbook.createFont();
-	      font2.setBoldweight(HSSFFont.BOLDWEIGHT_NORMAL);
-	      // 把字体应用到当前的样式
-	      style2.setFont(font2);
+      HSSFCellStyle style = workbook.createCellStyle();
+      // 设置这些样式
+      style.setFillForegroundColor(HSSFColor.HSSFColorPredefined.SKY_BLUE.getIndex());
+      style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+      style.setBorderBottom(BorderStyle.THIN);
+      style.setBorderLeft(BorderStyle.THIN);
+      style.setBorderRight(BorderStyle.THIN);
+      style.setBorderTop(BorderStyle.THIN);
+      style.setAlignment(HorizontalAlignment.CENTER);
+      // 生成一个字体
+      HSSFFont font = workbook.createFont();
+      font.setColor(HSSFColor.HSSFColorPredefined.VIOLET.getIndex());
+      font.setFontHeightInPoints((short) 12);
+      font.setBold(true);
+      // 把字体应用到当前的样式
+      style.setFont(font);
+      // 生成并设置另一个样式
+      HSSFCellStyle style2 = workbook.createCellStyle();
+      style2.setFillForegroundColor(HSSFColor.HSSFColorPredefined.LIGHT_YELLOW.getIndex());
+      style2.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+      style2.setBorderBottom(BorderStyle.THIN);
+      style2.setBorderLeft(BorderStyle.THIN);
+      style2.setBorderRight(BorderStyle.THIN);
+      style2.setBorderTop(BorderStyle.THIN);
+      style2.setAlignment(HorizontalAlignment.CENTER);
+      style2.setVerticalAlignment(VerticalAlignment.CENTER);
+      // 生成另一个字体
+      HSSFFont font2 = workbook.createFont();
+      font2.setBold(false);
+      // 把字体应用到当前的样式
+      style2.setFont(font2);
 	     
 	      // 声明一个画图的顶级管理器
 	      HSSFPatriarch patriarch = sheet.createDrawingPatriarch();
 	      // 定义注释的大小和位置,详见文档
-	      HSSFComment comment = patriarch.createComment(new HSSFClientAnchor(0, 0, 0, 0, (short) 4, 2, (short) 6, 5));
-	      // 设置注释内容
-	      comment.setString(new HSSFRichTextString("可以在POI中添加注释！"));
-	      // 设置注释作者，当鼠标移动到单元格上是可以在状态栏中看到该内容.
-	      comment.setAuthor("leno");
+      HSSFComment comment = patriarch.createComment(new HSSFClientAnchor(0, 0, 0, 0, (short) 4, 2, (short) 6, 5));
+      // 设置注释内容
+      comment.setString(new HSSFRichTextString("可以在POI中添加注释！"));
+      // 设置注释作者，当鼠标移动到单元格上是可以在状态栏中看到该内容.
+      comment.setAuthor("leno");
 	 
 	      //产生表格标题行
 	      HSSFRow row = sheet.createRow(0);
@@ -168,10 +175,10 @@ public class ExportExcel<T> {
 	                   // sheet.autoSizeColumn(i);
 	                   byte[] bsValue = (byte[]) value;
 	                   HSSFClientAnchor anchor = new HSSFClientAnchor(0, 0,
-	                         1023, 255, (short) 6, index, (short) 6, index);
-	                   anchor.setAnchorType(2);
-	                   patriarch.createPicture(anchor, workbook.addPicture(
-	                         bsValue, HSSFWorkbook.PICTURE_TYPE_JPEG));
+                         1023, 255, (short) 6, index, (short) 6, index);
+                   anchor.setAnchorType(AnchorType.MOVE_AND_RESIZE);
+                   patriarch.createPicture(anchor, workbook.addPicture(
+                         bsValue, HSSFWorkbook.PICTURE_TYPE_JPEG));
 	                } else{
 	                   //其它数据类型都当作字符串简单处理
 	                   textValue = value.toString();
@@ -185,10 +192,10 @@ public class ExportExcel<T> {
 	                      cell.setCellValue(Double.parseDouble(textValue));
 	                   }else{
 	                      HSSFRichTextString richString = new HSSFRichTextString(textValue);
-	                      HSSFFont font3 = workbook.createFont();
-	                      font3.setColor(HSSFColor.BLUE.index);
-	                      richString.applyFont(font3);
-	                      cell.setCellValue(richString);
+                      HSSFFont font3 = workbook.createFont();
+                      font3.setColor(HSSFColor.HSSFColorPredefined.BLUE.getIndex());
+                      richString.applyFont(font3);
+                      cell.setCellValue(richString);
 	                   }
 	                }
 	            } catch (SecurityException e) {

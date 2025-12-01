@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="com.xianyu.orm.CreditRecord" table="CreditRecord">
+        <id name="id" type="integer">
+            <column name="id" />
+            <generator class="native" />
+        </id>
+
+        <many-to-one name="credit" class="com.xianyu.orm.Credit">
+            <column name="creditId" not-null="true" />
+        </many-to-one>
+
+        <property name="changeScore" type="integer">
+            <column name="changeScore" not-null="true" />
+        </property>
+
+        <property name="reason" type="string">
+            <column name="reason" length="100" not-null="true" />
+        </property>
+
+        <property name="recordTime" type="timestamp">
+            <column name="recordTime" not-null="true" />
+        </property>
+
+        <property name="relatedTransactionId" type="string">
+            <column name="relatedTransactionId" length="50" />
+        </property>
+    </class>
+</hibernate-mapping>

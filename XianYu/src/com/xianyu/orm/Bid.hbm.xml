@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="com.xianyu.orm.Bid" table="Bid">
+        <id name="id" type="integer">
+            <column name="id" />
+            <generator class="native" />
+        </id>
+
+        <many-to-one name="auction" class="com.xianyu.orm.Auction">
+            <column name="auctionId" not-null="true" />
+        </many-to-one>
+
+        <many-to-one name="bidder" class="com.xianyu.orm.User">
+            <column name="bidderId" not-null="true" />
+        </many-to-one>
+
+        <property name="bidPrice" type="float">
+            <column name="bidPrice" not-null="true" />
+        </property>
+
+        <property name="bidTime" type="timestamp">
+            <column name="bidTime" not-null="true" />
+        </property>
+
+        <property name="isAutoBid" type="boolean">
+            <column name="isAutoBid" not-null="true" />
+        </property>
+    </class>
+</hibernate-mapping>
