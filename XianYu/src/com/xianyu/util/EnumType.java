@@ -7,7 +7,7 @@ import java.sql.SQLException;
 import java.sql.Types;
 
 import org.hibernate.HibernateException;
-import org.hibernate.engine.spi.SessionImplementor;
+import org.hibernate.engine.spi.SharedSessionContractImplementor;
 import org.hibernate.usertype.UserType;
 /**
  *  自定义Hibernate映射类型
@@ -53,7 +53,7 @@ public class EnumType<T extends Enum<T>> implements UserType {
 		}
 	@Override
 	public Object nullSafeGet(ResultSet rs, String[] names,
-			SessionImplementor arg2, Object owner) throws HibernateException,
+			SharedSessionContractImplementor arg2, Object owner) throws HibernateException,
 			SQLException {
 		try {
 //			if (!rs.wasNull()) {
@@ -73,7 +73,7 @@ public class EnumType<T extends Enum<T>> implements UserType {
 
 	@Override
 	public void nullSafeSet(PreparedStatement arg0, Object arg1, int arg2,
-			SessionImplementor arg3) throws HibernateException, SQLException {
+			SharedSessionContractImplementor arg3) throws HibernateException, SQLException {
 		if (null == arg1) {
 			arg0.setNull(arg2, Types.VARCHAR);
 		} else {

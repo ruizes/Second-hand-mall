@@ -52,6 +52,25 @@
 	<result name="list">/WEB-INF/page/index/address/Address-Orders.jsp</result>
 	<result name="delete" type="redirectAction">address_list</result>
 	</action>
+
+	<!-- 拍卖相关Action配置 -->
+	<action name="auction_*" class="com.xianyu.action.AuctionAction" method="{1}">
+	<result name="success">/WEB-INF/page/index/auction/Auction-Success.jsp</result>
+	<result name="error">/WEB-INF/page/index/auction/Auction-Error.jsp</result>
+	<result name="getAllAuctions">/WEB-INF/page/index/auction/Auction-List.jsp</result>
+	<result name="getActiveAuctions">/WEB-INF/page/index/auction/Auction-Active.jsp</result>
+	<result name="getCompletedAuctions">/WEB-INF/page/index/auction/Auction-Completed.jsp</result>
+	<result name="getAuctionDetail">/WEB-INF/page/index/auction/Auction-Detail.jsp</result>
+	</action>
+
+	<!-- 信用相关Action配置 -->
+	<action name="credit_*" class="com.xianyu.action.CreditAction" method="{1}">
+	<result name="success">/WEB-INF/page/index/credit/Credit-Success.jsp</result>
+	<result name="error">/WEB-INF/page/index/credit/Credit-Error.jsp</result>
+	<result name="getUserCredit">/WEB-INF/page/index/credit/Credit-Detail.jsp</result>
+	<result name="getUserCreditRecords">/WEB-INF/page/index/credit/Credit-Records.jsp</result>
+	<result name="getAllCredits">/WEB-INF/page/index/credit/Credit-List.jsp</result>
+	</action>
 	</package>
 	
 </struts>    

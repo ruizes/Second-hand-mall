@@ -13,8 +13,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
-import com.sun.image.codec.jpeg.JPEGCodec;
-import com.sun.image.codec.jpeg.JPEGImageEncoder;
+import javax.imageio.ImageIO;
 
 public class AuthImg extends HttpServlet {
 
@@ -62,8 +61,7 @@ public class AuthImg extends HttpServlet {
 		HttpSession seesion = request.getSession();
 		seesion.setAttribute("authCode", rand);
 		System.out.println("验证码"+rand);
-		JPEGImageEncoder encoder = JPEGCodec.createJPEGEncoder(out);
-		encoder.encode(image);
+		ImageIO.write(image, "jpeg", out);
 		out.close();
 	}
 

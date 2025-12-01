@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="com.xianyu.orm.Auction" table="Auction">
+        <id name="id" type="integer">
+            <column name="id" />
+            <generator class="native" />
+        </id>
+
+        <many-to-one name="commodity" class="com.xianyu.orm.Commodity">
+            <column name="commodityId" not-null="true" />
+        </many-to-one>
+
+        <many-to-one name="seller" class="com.xianyu.orm.User">
+            <column name="sellerId" not-null="true" />
+        </many-to-one>
+
+        <property name="startingPrice" type="float">
+            <column name="startingPrice" not-null="true" />
+        </property>
+
+        <property name="reservePrice" type="float">
+            <column name="reservePrice" />
+        </property>
+
+        <property name="startTime" type="timestamp">
+            <column name="startTime" not-null="true" />
+        </property>
+
+        <property name="endTime" type="timestamp">
+            <column name="endTime" not-null="true" />
+        </property>
+
+        <property name="isActive" type="boolean">
+            <column name="isActive" not-null="true" />
+        </property>
+
+        <property name="isCompleted" type="boolean">
+            <column name="isCompleted" not-null="true" />
+        </property>
+
+        <many-to-one name="winner" class="com.xianyu.orm.User">
+            <column name="winnerId" />
+        </many-to-one>
+
+        <property name="finalPrice" type="float">
+            <column name="finalPrice" />
+        </property>
+
+        <set name="bids" inverse="true" cascade="all">
+            <key>
+                <column name="auctionId" not-null="true" />
+            </key>
+            <one-to-many class="com.xianyu.orm.Bid" />
+        </set>
+    </class>
+</hibernate-mapping>

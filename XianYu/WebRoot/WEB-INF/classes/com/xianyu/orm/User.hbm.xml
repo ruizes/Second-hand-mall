@@ -45,5 +45,7 @@
             </key>
             <one-to-many class="com.xianyu.orm.Commodity"/>
         </set>
+
+        <one-to-one name="credit" class="com.xianyu.orm.Credit" cascade="all"/>
     </class>
 </hibernate-mapping>
