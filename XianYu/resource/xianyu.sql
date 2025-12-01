@@ -211,11 +211,71 @@ CREATE TABLE `user` (
   `phone` varchar(255) DEFAULT NULL,
   `Admin` tinyint(1) DEFAULT NULL,
   `createTime` date DEFAULT NULL,
+  `creditScore` int(11) DEFAULT '100', -- 信用分，初始值100
+  `creditLevel` varchar(255) DEFAULT '普通会员', -- 信用等级
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Records of user
 -- ----------------------------
-INSERT INTO `user` VALUES ('1', '123', '123', '张三', '13000000000', '0', '2016-04-22');
-INSERT INTO `user` VALUES ('2', 'admin', 'admin', 'admin', '00000000000', '1', '2016-04-22');
+INSERT INTO `user` VALUES ('1', '123', '123', '张三', '13000000000', '0', '2016-04-22', '100', '普通会员');
+INSERT INTO `user` VALUES ('2', 'admin', 'admin', 'admin', '00000000000', '1', '2016-04-22', '100', '普通会员');
+
+-- ----------------------------
+-- Table structure for auction
+-- ----------------------------
+DROP TABLE IF EXISTS `auction`;
+CREATE TABLE `auction` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `commodityId` int(11) DEFAULT NULL,
+  `startPrice` float DEFAULT NULL, -- 起拍价
+  `currentPrice` float DEFAULT NULL, -- 当前价
+  `startTime` datetime DEFAULT NULL, -- 拍卖开始时间
+  `endTime` datetime DEFAULT NULL, -- 拍卖结束时间
+  `status` int(11) DEFAULT '0', -- 拍卖状态：0-未开始，1-进行中，2-已结束
+  `winnerId` int(11) DEFAULT NULL, -- 获胜者ID
+  PRIMARY KEY (`id`),
+  KEY `FK_AUCTION_COMMODITY` (`commodityId`),
+  KEY `FK_AUCTION_WINNER` (`winnerId`),
+  CONSTRAINT `FK_AUCTION_COMMODITY` FOREIGN KEY (`commodityId`) REFERENCES `commodity` (`id`),
+  CONSTRAINT `FK_AUCTION_WINNER` FOREIGN KEY (`winnerId`) REFERENCES `user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- ----------------------------
+-- Table structure for bid
+-- ----------------------------
+DROP TABLE IF EXISTS `bid`;
+CREATE TABLE `bid` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `auctionId` int(11) DEFAULT NULL,
+  `userId` int(11) DEFAULT NULL,
+  `bidPrice` float DEFAULT NULL, -- 出价
+  `bidTime` datetime DEFAULT NULL, -- 出价时间
+  PRIMARY KEY (`id`),
+  KEY `FK_BID_AUCTION` (`auctionId`),
+  KEY `FK_BID_USER` (`userId`),
+  CONSTRAINT `FK_BID_AUCTION` FOREIGN KEY (`auctionId`) REFERENCES `auction` (`id`),
+  CONSTRAINT `FK_BID_USER` FOREIGN KEY (`userId`) REFERENCES `user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- ----------------------------
+-- Table structure for credit_evaluation
+-- ----------------------------
+DROP TABLE IF EXISTS `credit_evaluation`;
+CREATE TABLE `credit_evaluation` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `orderId` int(11) DEFAULT NULL,
+  `evaluatorId` int(11) DEFAULT NULL, -- 评价者ID
+  `evaluateeId` int(11) DEFAULT NULL, -- 被评价者ID
+  `score` int(11) DEFAULT NULL, -- 评分（1-5）
+  `comment` varchar(255) DEFAULT NULL, -- 评价内容
+  `evaluationTime` datetime DEFAULT NULL, -- 评价时间
+  PRIMARY KEY (`id`),
+  KEY `FK_EVALUATION_ORDER` (`orderId`),
+  KEY `FK_EVALUATION_EVALUATOR` (`evaluatorId`),
+  KEY `FK_EVALUATION_EVALUATEE` (`evaluateeId`),
+  CONSTRAINT `FK_EVALUATION_ORDER` FOREIGN KEY (`orderId`) REFERENCES `orders` (`id`),
+  CONSTRAINT `FK_EVALUATION_EVALUATOR` FOREIGN KEY (`evaluatorId`) REFERENCES `user` (`id`),
+  CONSTRAINT `FK_EVALUATION_EVALUATEE` FOREIGN KEY (`evaluateeId`) REFERENCES `user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
