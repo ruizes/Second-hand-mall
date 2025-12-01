@@ -21,6 +21,8 @@ public class User implements  java.io.Serializable{
 	private Set<Message> messages= new HashSet<Message>();//订单
 	private Set<Commodity> commodities= new HashSet<Commodity>();
 	private Date createTime;
+	private int creditScore = 100;//信用分，初始值100
+	private String creditLevel = "普通会员"; //信用等级
 	public Set<Message> getMessages() {
 		return messages;
 	}
@@ -87,6 +89,18 @@ public class User implements  java.io.Serializable{
 	}
 	public void setCommodities(Set<Commodity> commodities) {
 		this.commodities = commodities;
+	}
+	public int getCreditScore() {
+		return creditScore;
+	}
+	public void setCreditScore(int creditScore) {
+		this.creditScore = creditScore;
+	}
+	public String getCreditLevel() {
+		return creditLevel;
+	}
+	public void setCreditLevel(String creditLevel) {
+		this.creditLevel = creditLevel;
 	}
 	
 }

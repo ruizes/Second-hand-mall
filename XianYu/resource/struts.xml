@@ -52,6 +52,20 @@
 	<result name="list">/WEB-INF/page/index/address/Address-Orders.jsp</result>
 	<result name="delete" type="redirectAction">address_list</result>
 	</action>
-	</package>
 	
+	<action name="auction_*" class="com.xianyu.action.AuctionAction" method="{1}">
+	<result name="list">/WEB-INF/page/index/auction/auction-list.jsp</result>
+	<result name="details">/WEB-INF/page/index/auction/auction-details.jsp</result>
+	<result name="myAuction">/WEB-INF/page/index/auction/my-auction.jsp</result>
+	<result name="bid" type="redirectAction">auction_details?id=${id}</result>
+	<result name="endAuction" type="redirectAction">auction_list</result>
+	<result name="autoEndAuctions" type="redirectAction">auction_list</result>
+	</action>
+	
+	<action name="creditEvaluation_*" class="com.xianyu.action.CreditEvaluationAction" method="{1}">
+	<result name="list">/WEB-INF/page/index/credit-evaluation.jsp</result>
+	<result name="submit" type="redirectAction">creditEvaluation_list</result>
+	</action>
+	</package>
+
 </struts>    
