@@ -9,6 +9,12 @@ import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.util.Date;
 import java.util.List;
+import java.util.Set;
+
+import javax.annotation.Resource;
+import javax.servlet.http.HttpServletResponse;
+
+import net.sf.json.JSONObject;
 
 import org.apache.struts2.ServletActionContext;
 import org.eclipse.jdt.internal.compiler.ast.LambdaExpression;
@@ -21,6 +27,9 @@ import com.xianyu.orm.LanMu;
 import com.xianyu.orm.Orders;
 import com.xianyu.orm.TuiJian;
 import com.xianyu.orm.User;
+import com.xianyu.service.ContentSafetyResult;
+import com.xianyu.service.ContentSafetyService;
+import com.xianyu.service.ImageSafetyResult;
 import com.xianyu.service.OrderService;
 import com.xianyu.util.FileOpreationUtil;
 import com.xianyu.util.HqlHelper;
@@ -32,6 +41,9 @@ public class CommodityAction extends BaseAction<Commodity>{
 	private String[] uploadFileName;
 	private String uploadImg;
 	FileOpreationUtil fileUtil;
+	
+	@Resource
+	private ContentSafetyService contentSafetyService;
  	public String fabupage(){
 		List<LanMu> lanMus=lanMuService.getPageBean( 1, 1000, new HqlHelper(LanMu.class,"l").addWhereCondition("l.lanMu.id=null")).getRecordList();
 		ActionContext.getContext().put("lanMus", lanMus);
@@ -40,9 +52,40 @@ public class CommodityAction extends BaseAction<Commodity>{
 	
 	public String fabu() throws Exception{
 		System.out.println("栏目ID"+lanMuId);
+		
+		ContentSafetyResult nameSafety = contentSafetyService.checkContent(model.getName());
+		if(nameSafety.shouldBlock()) {
+			ActionContext.getContext().put("errorMsg", "商品名称包含违规内容，请修改后重新发布");
+			ActionContext.getContext().put("sensitiveWords", nameSafety.getSensitiveWords());
+			return fabupage();
+		}
+		
+		ContentSafetyResult descSafety = contentSafetyService.checkContent(model.getMiaoshu());
+		if(descSafety.shouldBlock()) {
+			ActionContext.getContext().put("errorMsg", "商品描述包含违规内容，请修改后重新发布");
+			ActionContext.getContext().put("sensitiveWords", descSafety.getSensitiveWords());
+			return fabupage();
+		}
+		
+		if(nameSafety.isContainsSensitive()) {
+			model.setName(nameSafety.getFilteredContent());
+		}
+		if(descSafety.isContainsSensitive()) {
+			model.setMiaoshu(descSafety.getFilteredContent());
+		}
+		
 		System.out.println(uploadFileName.length);
 		System.out.println(upload.length);
 		System.out.println("BUG________"+uploadFileName[0]+"---------"+uploadFileName[1]);
+		
+		for(int i=0;i<upload.length;i++){
+			ImageSafetyResult imageResult = contentSafetyService.checkImage(upload[i].getAbsolutePath());
+			if(imageResult.shouldBlock()) {
+				ActionContext.getContext().put("errorMsg", "第" + (i+1) + "张图片包含违规内容，请更换图片后重新发布");
+				return fabupage();
+			}
+		}
+		
 		for(int i=0;i<upload.length;i++){
 			uploadFileName[i] = fileUtil.modifyFileName(uploadFileName[i]);
 			FileOutputStream fos = new FileOutputStream(getUploadImg()+"\\"+uploadFileName[i]);

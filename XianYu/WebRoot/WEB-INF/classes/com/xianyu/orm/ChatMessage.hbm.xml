@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="com.xianyu.orm.ChatMessage" table="chat_message">
+        <id name="id" type="integer">
+            <column name="id" />
+            <generator class="native" />
+        </id>
+      
+        <property name="content" type="text">
+            <column name="content" />
+        </property>
+        
+        <property name="imageUrl" type="string">
+        	<column name="image_url" length="255"/>
+        </property>
+        
+        <property name="messageType" type="string">
+        	<column name="message_type" length="20"/>
+        </property>
+        
+        <property name="sendTime" type="timestamp">
+            <column name="send_time" />
+        </property>
+        
+        <property name="read" type="boolean">
+            <column name="is_read" />
+        </property>
+        
+        <property name="readTime" type="timestamp">
+            <column name="read_time" />
+        </property>
+        
+        <property name="deleted" type="boolean">
+            <column name="is_deleted" />
+        </property>
+        
+        <property name="safetyStatus" type="string">
+        	<column name="safety_status" length="20"/>
+        </property>
+        
+        <property name="riskLevel" type="string">
+        	<column name="risk_level" length="20"/>
+        </property>
+        
+        <property name="suggestion" type="string">
+        	<column name="suggestion" length="20"/>
+        </property>
+        
+        <many-to-one name="sender" class="com.xianyu.orm.User">
+       		<column name="sender_id"></column>
+        </many-to-one>
+        
+        <many-to-one name="receiver" class="com.xianyu.orm.User">
+       		<column name="receiver_id"></column>
+        </many-to-one>
+        
+        <many-to-one name="commodity" class="com.xianyu.orm.Commodity">
+       		<column name="commodity_id"></column>
+        </many-to-one>
+    </class>
+</hibernate-mapping>
