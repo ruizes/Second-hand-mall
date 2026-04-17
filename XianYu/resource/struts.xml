@@ -52,6 +52,11 @@
 	<result name="list">/WEB-INF/page/index/address/Address-Orders.jsp</result>
 	<result name="delete" type="redirectAction">address_list</result>
 	</action>
+	
+	<action name="chat_*" class="com.xianyu.action.ChatAction" method="{1}">
+	<result name="chatPage">/WEB-INF/page/index/chat/Chat.jsp</result>
+	<result name="login">/WEB-INF/page/index/login.jsp</result>
+	</action>
 	</package>
 	
 </struts>    
