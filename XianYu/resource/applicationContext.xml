@@ -47,8 +47,8 @@
           <property name="maxStatementsPerConnection" value="1"/>
 		
 	</bean>
-	<!-- 配置外部数据库连接信息-->
-	<context:property-placeholder location="classpath:db.properties"/>
+	<!-- 配置外部数据库连接信息和内容安全配置-->
+	<context:property-placeholder location="classpath:db.properties,classpath:content-safety.properties" ignore-unresolvable="true"/>
 	
 	<!-- 配置sessionfactory -->
 	 <bean id="sessionFactory" class="org.springframework.orm.hibernate4.LocalSessionFactoryBean">
